@@ -83,7 +83,7 @@ export default function DriverPage() {
     enabled: isRace,
   });
 
-  if (!pinnedDriver && loading) return <Loader label={t("driverPage.loading", { code: driverCode })} />;
+  if (!pinnedDriver && loading) return <Loader variant="profile" label={t("driverPage.loading", { code: driverCode })} />;
   if (!pinnedDriver && error) return <ErrorBanner message={error} onRetry={refetch} />;
   if (!pinnedDriver) return null;
 

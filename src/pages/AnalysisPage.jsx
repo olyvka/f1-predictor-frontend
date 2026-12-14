@@ -164,7 +164,7 @@ export default function AnalysisPage() {
       <ErrorBanner message={error} onRetry={refetch} />
 
       {loading ? (
-        <Loader label={t("analysis.building")} />
+        <Loader variant="charts" label={t("analysis.building")} />
       ) : (
         !error &&
         data && (

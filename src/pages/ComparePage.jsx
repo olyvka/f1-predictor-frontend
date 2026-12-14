@@ -221,7 +221,7 @@ export default function ComparePage() {
       {selected.length >= 2 && (
         <>
           {compare.loading ? (
-            <Loader label={t("compare.loading", { drivers: selected.join(", ") })} />
+            <Loader variant="charts" label={t("compare.loading", { drivers: selected.join(", ") })} />
           ) : (
             !compare.error && (
               <>

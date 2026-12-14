@@ -154,7 +154,7 @@ export default function DriverProfilePage() {
     [year, driverRef, s?.full_name]
   );
 
-  if (season.loading && !s) return <Loader label={t("profile.loading")} />;
+  if (season.loading && !s) return <Loader variant="profile" label={t("profile.loading")} />;
   if (season.error) return <ErrorBanner message={season.error} onRetry={season.refetch} />;
   if (!s) return null;
 

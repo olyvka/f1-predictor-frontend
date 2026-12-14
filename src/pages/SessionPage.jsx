@@ -370,7 +370,7 @@ export default function SessionPage() {
             <>
               <ErrorBanner message={results.error} onRetry={results.refetch} />
               {results.loading ? (
-                <Loader label={t("sessionPage.loadingResults", { session: sessionMeta?.name || session })} />
+                <Loader variant="table" rows={10} label={t("sessionPage.loadingResults", { session: sessionMeta?.name || session })} />
               ) : (
                 !results.error && (
                   <ResultsTable rows={results.data || []} columns={columns} emptyLabel={t("sessionPage.noResults")} />
@@ -422,6 +422,7 @@ export default function SessionPage() {
 
           {laps.loading || drivers.loading ? (
             <Loader
+              variant="charts"
               label={
                 category === "practice"
                   ? t("sessionPage.loadingLapsLong", { session })
@@ -524,7 +525,7 @@ export default function SessionPage() {
         <>
           <ErrorBanner message={weather.error} onRetry={weather.refetch} />
           {weather.loading ? (
-            <Loader label={t("sessionPage.loadingWeather", { session })} />
+            <Loader variant="charts" label={t("sessionPage.loadingWeather", { session })} />
           ) : (
             !weather.error && <WeatherCharts points={weather.data || []} laps={laps.data} />
           )}

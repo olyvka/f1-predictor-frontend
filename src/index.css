@@ -95,6 +95,27 @@ h1, h2, h3, h4, .uppercase {
   font-feature-settings: "tnum";
 }
 
+/* Skeleton-блоки лоудера (components/common/Loader.jsx): сірі плашки у формі
+   майбутнього контенту, що повільно пульсують. У @layer components, щоб
+   утиліти Tailwind (rounded-full тощо) могли перевизначити заокруглення. */
+@layer components {
+  .skel {
+    border-radius: 4px;
+    background: var(--color-surface-hover);
+    animation: skel-pulse 1.5s ease-in-out infinite;
+  }
+}
+@keyframes skel-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}
+
 /* Видимий фокус лише для клавіатури — мишею кільце не з'являється. */
 :focus-visible {
   outline: 2px solid var(--color-accent);

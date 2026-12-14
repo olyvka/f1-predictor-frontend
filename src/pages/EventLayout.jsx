@@ -49,7 +49,7 @@ export default function EventLayout() {
       <ErrorBanner message={error} onRetry={retry} />
 
       {sessions.loading ? (
-        <Loader label={t("event.loadingSessions", { round })} />
+        <Loader variant="tabs" label={t("event.loadingSessions", { round })} />
       ) : (
         !sessions.error && <SessionTabs sessions={sessions.data || []} />
       )}

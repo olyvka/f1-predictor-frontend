@@ -78,12 +78,14 @@ export default function SeasonPage() {
     <div className="flex flex-col gap-4 min-w-0">
       <div className="flex items-center gap-3 flex-wrap">
         <h1 className="text-2xl font-bold uppercase tracking-wide">{t("season.title")}</h1>
-        <div className="flex items-center gap-2">
+        {/* Рідна стрілка <select> у Chrome/macOS ігнорує padding і вилазить за
+            рамку, тож вимикаємо її (appearance-none) і малюємо свою всередині. */}
+        <div className="relative flex items-center">
           <select
             value={year}
             aria-label={t("season.title")}
             onChange={(e) => navigate(`/${e.target.value}${tabQuery}`)}
-            className="bg-(--color-surface) border border-(--color-line) rounded-md px-2.5 py-1 text-xl font-bold font-mono-data focus:outline-none focus:border-(--color-accent)"
+            className="appearance-none cursor-pointer bg-(--color-surface) border border-(--color-line) rounded-md pl-2.5 pr-8 py-1 text-base font-semibold font-mono-data focus:outline-none focus:border-(--color-accent)"
           >
             {(sortedSeasons.length ? sortedSeasons : [numericYear]).map((y) => (
               <option key={y} value={y}>
@@ -91,6 +93,13 @@ export default function SeasonPage() {
               </option>
             ))}
           </select>
+          <svg
+            viewBox="0 0 12 12"
+            className="pointer-events-none absolute right-2.5 w-3 h-3 text-(--color-text-dim)"
+            aria-hidden="true"
+          >
+            <path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </div>
       </div>
 
@@ -115,12 +124,12 @@ export default function SeasonPage() {
       {tab !== "calendar" && (
         <>
           <ErrorBanner message={progress.error} onRetry={progress.refetch} />
-          {progress.loading && <Loader label={t("season.loadingStandings", { year })} />}
+          {progress.loading && <Loader variant="table" rows={12} label={t("season.loadingStandings", { year })} />}
           {progress.data && !progress.data.drivers.length && (
             <p className="text-sm text-(--color-text-dim)">{t("season.noRacesYet")}</p>
           )}
           {progress.data?.drivers.length > 0 && (
-            <Suspense fallback={<Loader label={t("common.loadingPage")} />}>
+            <Suspense fallback={<Loader variant="table" rows={12} label={t("common.loadingPage")} />}>
               {tab === "drivers" ? (
                 <DriverStandings progress={progress.data} year={year} />
               ) : (
@@ -134,7 +143,7 @@ export default function SeasonPage() {
       {tab === "calendar" && <ErrorBanner message={error} onRetry={refetch} />}
 
       {tab !== "calendar" ? null : loading ? (
-        <Loader label={t("season.loadingCalendar", { year })} />
+        <Loader variant="list" label={t("season.loadingCalendar", { year })} />
       ) : (
         !error && (
           // Десктоп: календар + бічна колонка "Зараз у сезоні" (липка). Телефон:
