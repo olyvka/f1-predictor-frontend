@@ -34,7 +34,8 @@ function logDone(path, ms, outcome) {
   console.log(`%c${mark} ${path} — ${ms}мс (${outcome})`, `color:${color}`);
 }
 
-async function fetchJson(path, timeoutMs) {
+// `body` (необов'язковий) — JSON для POST-запиту; без нього — звичайний GET.
+async function fetchJson(path, timeoutMs, body) {
   const startedAt = performance.now();
   logStart(path);
   const controller = new AbortController();
@@ -45,7 +46,11 @@ async function fetchJson(path, timeoutMs) {
     // прогнозу) тією ж мовою.
     res = await fetch(`${API_URL}${path}`, {
       signal: controller.signal,
-      headers: { "Accept-Language": i18n.language },
+      headers: {
+        "Accept-Language": i18n.language,
+        ...(body !== undefined && { "Content-Type": "application/json" }),
+      },
+      ...(body !== undefined && { method: "POST", body: JSON.stringify(body) }),
     });
   } catch (e) {
     const ms = Math.round(performance.now() - startedAt);
@@ -166,4 +171,9 @@ export const api = {
       return data;
     });
   },
+
+  // Чат-бот по гонці (POST /api/chat): {question, year, round, session,
+  // history: [{role: "user"|"assistant", text}]} -> {answer, sources, tools,
+  // model}. Без кешу: кожне питання — новий запит до моделі.
+  askRace: (payload) => fetchJson("/api/chat", REQUEST_TIMEOUT_MS, payload),
 };

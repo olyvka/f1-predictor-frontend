@@ -6,6 +6,7 @@ import SessionTabs from "../components/event/SessionTabs";
 import ErrorBanner from "../components/common/ErrorBanner";
 import Loader from "../components/common/Loader";
 import Badge from "../components/common/Badge";
+import RaceChat from "../components/chat/RaceChat";
 import { formatDateTime } from "../utils/format";
 import { t } from "../i18n";
 
@@ -13,7 +14,8 @@ import { t } from "../i18n";
 // за номером) і /api/sessions/{year}/{round} (для табів) — обидва доступні
 // дочірнім сторінкам через Outlet context, щоб не дублювати запити нижче.
 export default function EventLayout() {
-  const { year, round } = useParams();
+  // session — з дочірнього маршруту (:session), на огляді/прогнозі його немає.
+  const { year, round, session } = useParams();
   const numericYear = Number(year);
   const numericRound = Number(round);
 
@@ -24,6 +26,7 @@ export default function EventLayout() {
   ]);
 
   const event = races.data?.find((r) => r.RoundNumber === numericRound);
+  const chatSession = (session || "R").toUpperCase();
   const error = races.error || sessions.error;
   const retry = () => {
     races.refetch();
@@ -59,6 +62,16 @@ export default function EventLayout() {
       <Suspense fallback={<Loader label={t("common.loadingPage")} />}>
         <Outlet context={{ event, sessions: sessions.data || [] }} />
       </Suspense>
+
+      {/* Чат по етапу: на сторінці сесії питає про неї, на огляді — про гонку. */}
+      <RaceChat
+        key={`${numericYear}-${numericRound}`}
+        year={numericYear}
+        round={numericRound}
+        session={chatSession}
+        eventName={event?.EventName}
+        sessionName={sessions.data?.find((s) => s.code === chatSession)?.name}
+      />
     </div>
   );
 }
